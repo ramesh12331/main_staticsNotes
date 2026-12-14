@@ -1,794 +1,1223 @@
-# **📘 Statistics for Machine Learning – Complete README**
+# 📊 Statistics for Machine Learning — README
 
-Source-based notes · Original PDF: 11 pages · Organized in the same topic order
+> **Source:** `distribution.pdf` — 11 handwritten pages  
+> **Purpose:** Beginner-friendly revision notes organized according to the PDF.  
+> **Note:** Bernoulli Distribution and Central Limit Theorem (CLT) are listed in the PDF, but their explanations and formulas are not provided. They are marked for separate study.
 
-This README follows your handwritten PDF. It includes the original concepts, formulas, numerical examples, graph sketches and revision tricks. No unrelated topics are added.
+---
 
-## **📚 1. Topics Covered**
+# 📚 Topics Covered
 
-| No. | Topic                            |
-| --- | -------------------------------- |
-| 01  | Measures of Central Tendency     |
-| 02  | Mean, Median and Mode            |
-| 03  | Measures of Dispersion           |
-| 04  | Variance                         |
-| 05  | Standard Deviation               |
-| 06  | Percentiles and Quartiles        |
-| 07  | Five Number Summary              |
-| 08  | IQR and Outliers                 |
-| 09  | Box Plot                         |
-| 10  | Distributions                    |
-| 11  | Gaussian / Normal Distribution   |
-| 12  | Standard Normal Distribution     |
-| 13  | Z-Score                          |
-| 14  | Standardization vs Normalization |
-| 15  | Log-Normal Distribution          |
-| 16  | Skewed Distribution              |
-| 17  | Bernoulli Distribution           |
-| 18  | Central Limit Theorem            |
+1. Measures of Central Tendency
+   - Mean
+   - Median
+   - Mode
+2. Measures of Dispersion
+   - Variance
+   - Standard Deviation
+3. Percentiles and Quartiles
+4. Five-Number Summary
+5. Interquartile Range (IQR) and Outliers
+6. Box Plot
+7. Distributions
+   - Gaussian / Normal Distribution
+   - Standard Normal Distribution
+   - Z-Score
+   - Standardization vs Normalization
+   - Skewed Distribution
+   - Log-Normal Distribution
+   - Bernoulli Distribution (listed only)
+8. Central Limit Theorem (listed only)
 
-*Note: Bernoulli Distribution and Central Limit Theorem appear in the PDF checklist, but their explanations are not present in the supplied pages.*
+---
 
-# **01. 🎯 Measures of Central Tendency**
+# 🧭 1. Statistics Learning Map
 
-Central tendency means finding the central position of a dataset.
+```text
+              STATISTICS FOR ML
+                      |
+       +--------------+--------------+
+       |              |              |
+   CENTRAL         DISPERSION     DISTRIBUTIONS
+  TENDENCY
+       |              |              |
+   +---+---+      +---+---+      +---+----------+
+   |   |   |      |       |      |              |
+ Mean Med Mode Variance  SD    Normal        Skewed
+                                  |
+                         +--------+--------+
+                         |        |        |
+                    Standard   Z-Score  Log-Normal
+                     Normal
+                         |
+                  Standardization
+                         |
+                    Normalization
 
-Three methods:
-
-1. Mean
-2. Median
-3. Mode
-
-### **Graph – Central Position**
-
-```
-             Bell Curve
-                  /\
-                /    \
-              /        \
-            /            \
-__________/_______|________\_________
+       PERCENTILES & QUARTILES
                   |
-            Mean / Median / Mode
+          FIVE-NUMBER SUMMARY
+                  |
+                 IQR
+                  |
+               OUTLIERS
+                  |
+               BOX PLOT
 ```
 
-## **1.1 Mean**
+## 🔗 How the concepts connect
 
-Mean is the average of all values.
+```text
+Raw Dataset
+    |
+    +----> Mean / Median / Mode
+    |
+    +----> Variance / Standard Deviation
+    |
+    +----> Percentiles / Quartiles
+                  |
+             Five Numbers
+                  |
+                 IQR
+                  |
+            Outlier Fences
+                  |
+               Box Plot
 
-**Population Mean**
+Mean + Standard Deviation
+          |
+        Z-Score
+          |
+    Standardization
 
-\\[ \mu = \frac{\sum\_{i=1}^{N}x_i}{N} \\]
+Minimum + Maximum
+          |
+    Normalization
+```
 
-**Sample Mean**
+---
 
-\\[ \bar{x} = \frac{\sum\_{i=1}^{n}x_i}{n} \\]
+# 2. Measures of Central Tendency
 
-- N = Population size
-- n = Sample size
-- μ = Population mean
-- x̄ = Sample mean
+Central tendency describes the **central or typical position** of a dataset.
 
-**Example from the PDF**
+Three important measures:
 
-\\[ X=\\{1,1,2,2,3,4,5,6,7,8\\} \\]
+| Measure | Meaning |
+|---|---|
+| Mean | Average of all values |
+| Median | Middle value after sorting |
+| Mode | Most frequently occurring value |
 
-\\[ \bar{x}=\frac{1+1+2+2+3+4+5+6+7+8}{10} \\]
+## 2.1 Mean
 
-\\[ =\frac{39}{10}=3.9 \\]
+Mean is the sum of all values divided by the number of values.
 
-## **1.2 Median**
+### Population Mean
 
-Median is the middle value after arranging data in ascending order.
+$$
+\mu = \frac{\sum_{i=1}^{N}x_i}{N}
+$$
 
-**Odd observations**
+- $\mu$ = Population mean
+- $x_i$ = Each data value
+- $N$ = Population size
 
-\\[ Median=\text{Middle value} \\]
+### Sample Mean
+
+$$
+\bar{x} = \frac{\sum_{i=1}^{n}x_i}{n}
+$$
+
+- $\bar{x}$ = Sample mean
+- $n$ = Sample size
+
+### Example
+
+Dataset:
+
+```text
+X = {1, 2, 2, 3, 4, 5, 6, 7, 8, 9}
+```
+
+$$
+Mean = \frac{1+2+2+3+4+5+6+7+8+9}{10}
+$$
+
+$$
+Mean = \frac{47}{10}=4.7
+$$
+
+<text>**Remember:** Mean uses every value. Unusually large or small values can affect it.</text>
+
+### Simple diagram
+
+```text
+Dataset:
+1   2   2   3   4   5   6   7   8   9
+|---|---|---|---|---|---|---|---|---|
+
+             Mean = 4.7
+```
+
+## 2.2 Median
+
+Median is the middle value after arranging the data in ascending order.
+
+### Odd number of values
 
 Example:
 
-```
+```text
 1, 2, 2, 3, 4, 5, 100
-          ↑
-        Median
 ```
 
-Median = 3
+There are 7 values.
 
-**Even observations**
+The middle value is the 4th value.
 
-\\[ Median=\frac{\text{Two middle values}}{2} \\]
+$$
+Median=3
+$$
+
+```text
+1   2   2   [3]   4   5   100
+             |
+          Median
+```
+
+### Even number of values
 
 Example:
 
-```
+```text
 1, 2, 2, 3, 4, 5
-       |  |
-       2  3
 ```
 
-\\[ Median=\frac{2+3}{2}=2.5 \\]
+Take the average of the two middle values.
 
-### **Mean vs Median with Outliers**
+$$
+Median=\frac{2+3}{2}=2.5
+$$
 
+```text
+1   2   [2   3]   4   5
+          |
+   Two middle values
 ```
-Normal data:       1, 2, 2, 3, 4, 5
-With outlier:      1, 2, 2, 3, 4, 100
+
+### Mean vs Median with an outlier
+
+```text
+Without extreme value:
+1, 2, 2, 3, 4, 5, 6
+
+With extreme value:
+1, 2, 2, 3, 4, 5, 100
 ```
 
-The outlier pulls the mean upward, while the median is less affected.
+An extreme value such as 100 can pull the mean upward, while the median remains at the center of the ordered data.
 
-## **1.3 Mode**
+## 2.3 Mode
 
-Mode is the value with the highest frequency.
+Mode is the value that occurs most frequently.
 
 Example:
 
-```
+```text
 1, 2, 3, 3, 3, 4, 5, 6
-       ↑
-      Mode
 ```
 
-Mode = 3
+The number 3 occurs most frequently.
 
-**Use in EDA and Feature Engineering**
+$$
+Mode=3
+$$
 
-| Situation                       | Method                                 |
-| ------------------------------- | -------------------------------------- |
-| Continuous numerical values     | Mean                                   |
-| Continuous values with outliers | Median                                 |
-| Categorical variables           | Mode                                   |
-| Missing values                  | Consider the distribution and outliers |
+```text
+Value:      1   2   3   4   5   6
+Frequency:  1   1   3   1   1   1
+                    |
+                Highest
+```
 
-🧠 Remember: Mean = Average · Median = Middle · Mode = Most frequent
+Mode is useful for categorical variables, where an average or median may not make sense.
 
-# **02. 📏 Measures of Dispersion**
+## 2.4 Which measure should you use?
 
-Dispersion means how much data is spread out.
+| Situation | Measure |
+|---|---|
+| Numerical data without strong outlier concern | Mean |
+| Continuous values with outliers | Median |
+| Categorical variables | Mode |
+| Missing or unusual values in EDA | Consider median rather than relying only on mean |
+
+### 🧠 Memory Trick
+
+- Mean = Average
+- Median = Middle
+- Mode = Most frequent
+
+---
+
+# 3. Measures of Dispersion
+
+Dispersion describes **how spread out the data is**.
+
+Two datasets can have the same mean but different spreads.
 
 The PDF covers:
 
 1. Variance
 2. Standard Deviation
 
-### **Graph – Data Spread**
+## 3.1 Variance
 
+Variance measures the average squared distance of values from the mean.
+
+### Population Variance
+
+$$
+\sigma^2 =
+\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}
+$$
+
+### Sample Variance
+
+$$
+s^2 =
+\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}
+$$
+
+| Symbol | Meaning |
+|---|---|
+| $\sigma^2$ | Population variance |
+| $s^2$ | Sample variance |
+| $\mu$ | Population mean |
+| $\bar{x}$ | Sample mean |
+| $N$ | Population size |
+| $n$ | Sample size |
+
+### Important Difference
+
+```text
+Population Variance
+        |
+     Divide by N
+
+Sample Variance
+        |
+    Divide by n - 1
 ```
-Narrow Spread          Wide Spread
 
-     /\                 ______
-    /  \              /        \
-   /    \            /          \
-__/______\__       _/____________\_
+### Steps to Calculate Variance
+
+```text
+             DATASET
+                |
+                v
+          Find the Mean
+                |
+                v
+       Calculate Deviations
+          (x - Mean)
+                |
+                v
+       Square the Deviations
+         (x - Mean)²
+                |
+                v
+       Add Squared Deviations
+                |
+                v
+          Divide by N
+        or Sample n - 1
+                |
+                v
+             VARIANCE
 ```
 
-- Narrow curve → values concentrated.
-- Wide curve → values spread out.
+### Example from the PDF
 
-## **2.1 Variance**
+Given:
 
-Variance measures the average squared distance from the mean.
+- Mean ≈ 2.83
+- Sum of squared deviations ≈ 10.84
+- Sample size = 6
 
-**Population Variance**
+$$
+s^2=\frac{10.84}{6-1}
+$$
 
-\\[ \sigma^2 = \frac{\sum\_{i=1}^{N}(x_i-\mu)^2}{N} \\]
+$$
+s^2=\frac{10.84}{5}=2.168
+$$
 
-**Sample Variance**
+Sample variance = **2.168**
 
-\\[ s^2 = \frac{\sum\_{i=1}^{n}(x_i-\bar{x})^2}{n-1} \\]
-
-### **Population vs Sample**
-
-| Population             | Sample              |
-| ---------------------- | ------------------- |
-| Uses N                 | Uses n − 1          |
-| Uses population mean μ | Uses sample mean x̄ |
-| σ²                     | s²                  |
-
-### **Example from PDF**
-
-Dataset:
-
-\\[ X=\\{1,2,2,3,4,5\\} \\]
-
-Mean:
-
-\\[ \bar{x}=\frac{17}{6}\approx2.83 \\]
-
-Sum of squared deviations:
-
-\\[ \sum(x_i-\bar{x})^2\approx10.84 \\]
-
-Sample variance:
-
-\\[ s^2=\frac{10.84}{6-1} \\]
-
-\\[ \boxed{s^2=2.168} \\]
-
-## **2.2 Standard Deviation**
+## 3.2 Standard Deviation
 
 Standard deviation is the square root of variance.
 
-\\[ \sigma=\sqrt{\sigma^2} \\]
+### Population Standard Deviation
 
-\\[ s=\sqrt{s^2} \\]
+$$
+\sigma=\sqrt{\sigma^2}
+$$
+
+### Sample Standard Deviation
+
+$$
+s=\sqrt{s^2}
+$$
+
+Using the previous example:
+
+$$
+s=\sqrt{2.168}
+$$
+
+$$
+s\approx1.472
+$$
+
+### Interpretation
+
+| Standard Deviation | Meaning |
+|---|---|
+| Lower SD | Values are generally closer to the mean |
+| Higher SD | Values are more spread out |
+
+**Important:**
+- Variance is expressed in squared units.
+- Standard deviation is expressed in the same unit as the original data.
+
+### Variance to Standard Deviation
+
+```text
+       VARIANCE
+           |
+           v
+      Square Root
+           |
+           v
+  STANDARD DEVIATION
+```
+
+### 🧠 Memory Trick
+
+**Variance = Squared spread**
+
+**Standard Deviation = Square root of variance**
+
+---
+
+# 4. Percentiles and Quartiles
+
+A percentile indicates the position of a value relative to the rest of the dataset.
+
+The pth percentile is a value below which approximately p% of the observations lie.
 
 Example:
 
-\\[ s=\sqrt{2.168} \\]
+```text
+90th Percentile
+       |
+       v
+Approximately 90% of observations
+lie at or below that value.
+```
 
-\\[ \boxed{s\approx1.472} \\]
+## 4.1 Percentile Rank
 
-### **Variance vs Standard Deviation**
+The PDF gives this formula:
 
-| Variance       | Standard Deviation  |
-| -------------- | ------------------- |
-| Squared spread | Actual spread scale |
-| Square units   | Original units      |
-| σ² or s²       | σ or s              |
+$$
+PR =
+\frac{\text{Number of values below }x}{n}
+\times100
+$$
 
-🧠 Remember: Variance = Squared spread · Standard deviation = Square root of variance.
+### Example
 
-# **03. 📊 Percentiles and Quartiles**
-
-Percentile tells us the relative position of a value in a dataset.
-
-Examples:
-
-- 25th percentile
-- 50th percentile
-- 75th percentile
-- 90th percentile
-- 99th percentile
-
-## **3.1 Percentile Rank**
-
-Formula shown in the PDF:
-
-\\[ Percentile\ Rank = \frac{\text{Number of values below }x}{n}\times100 \\]
-
-Example:
+Given:
 
 - Total observations = 20
 - Values below selected value = 17
 
-\\[ =\frac{17}{20}\times100 \\]
+$$
+PR=\frac{17}{20}\times100
+$$
 
-\\[ \boxed{85\\%} \\]
+$$
+PR=85
+$$
 
-## **3.2 Finding Percentile Value**
+Percentile rank = **85**
 
-Formula shown in the PDF:
+## 4.2 Finding a Value at a Percentile
 
-\\[ Index=\frac{P}{100}\times(n+1) \\]
+The PDF shows this position formula:
 
-Example: Find the index of the 25th percentile.
+$$
+Index=\frac{p}{100}\times(n+1)
+$$
 
-\\[ =\frac{25}{100}\times(20+1) \\]
+Where:
 
-\\[ =5.25 \\]
+- $p$ = Requested percentile
+- $n$ = Number of observations
 
-The index is between the 5th and 6th observations.
+### Example
 
-## **3.3 Quartiles**
+Find the index of the 25th percentile when n = 20.
 
-| Quartile | Meaning                  | Percentage |
-| -------- | ------------------------ | ---------- |
-| Q1       | First Quartile           | 25%        |
-| Q2       | Second Quartile / Median | 50%        |
-| Q3       | Third Quartile           | 75%        |
+$$
+Index=\frac{25}{100}\times(20+1)
+$$
 
+$$
+Index=0.25\times21=5.25
+$$
+
+The index is 5.25, between the 5th and 6th ordered observations.
+
+The PDF does not explain an interpolation rule beyond this index calculation.
+
+## 4.3 Quartiles
+
+Quartiles divide ordered data into four parts.
+
+| Quartile | Meaning | Percentile |
+|---|---|---:|
+| Q1 | First Quartile | 25th |
+| Q2 | Second Quartile / Median | 50th |
+| Q3 | Third Quartile | 75th |
+
+### Quartile Diagram
+
+```text
+Ordered Dataset
+
+|---------|---------|---------|---------|
+0%       25%       50%       75%      100%
+           |         |         |
+           Q1        Q2        Q3
+
+          25%       25%       25%       25%
 ```
-0%          25%          50%          75%         100%
-|------------|------------|------------|------------|
-             Q1           Q2           Q3
-```
 
-🧠 Remember: Q1 = 25 · Q2 = 50 · Q3 = 75.
+### 🧠 Memory Trick
 
-# **04. 📦 Five Number Summary**
+**Q1 = 25%**
 
-Five Number Summary consists of:
+**Q2 = 50%**
 
-1. Minimum
-2. First Quartile (Q1)
-3. Median (Q2)
-4. Third Quartile (Q3)
-5. Maximum
+**Q3 = 75%**
 
-Example from PDF:
+---
 
-| Measure | Value |
-| ------- | ----- |
-| Minimum | 1     |
-| Q1      | 3     |
-| Median  | 5     |
-| Q3      | 7     |
-| Maximum | 9     |
+# 5. Five-Number Summary
 
-### **Visual Diagram**
+The five-number summary describes a dataset using five values.
 
-```
+1. Minimum — smallest value
+2. Q1 — first quartile
+3. Median — middle value
+4. Q3 — third quartile
+5. Maximum — largest value
+
+### Example from the PDF
+
+$$
+Minimum=1
+$$
+
+$$
+Q1=3
+$$
+
+$$
+Median=5
+$$
+
+$$
+Q3=7
+$$
+
+$$
+Maximum=9
+$$
+
+### Simple Diagram
+
+```text
 Minimum       Q1       Median       Q3       Maximum
-   |----------[==========|==========]----------|
-              <-------- IQR -------->
+   |-----------|---------|----------|-----------|
+   1           3         5          7           9
 ```
 
-# **05. 🚨 IQR and Outliers**
+### 🧠 Memory Trick
 
-IQR means Interquartile Range.
+**Min → Q1 → Median → Q3 → Max**
 
-It measures the spread of the middle 50% of the dataset.
+---
 
-## **5.1 IQR Formula**
+# 6. Interquartile Range (IQR) and Outliers
 
-\\[ IQR=Q3-Q1 \\]
+## 6.1 Interquartile Range
 
-Example:
+IQR measures the spread of the middle 50% of the data.
 
-\\[ IQR=7-3 \\]
+$$
+IQR=Q3-Q1
+$$
 
-\\[ \boxed{IQR=4} \\]
+### Example
 
-## **5.2 Outlier Detection**
+Given:
 
-The PDF uses the 1.5 × IQR method.
+- Q1 = 3
+- Q3 = 7
 
-**Lower Fence**
+$$
+IQR=7-3=4
+$$
 
-\\[ LF=Q1-1.5(IQR) \\]
+IQR = **4**
 
-**Upper Fence**
+### Diagram
 
-\\[ UF=Q3+1.5(IQR) \\]
-
-Example:
-
-\\[ Q1=3,\quad Q3=7,\quad IQR=4 \\]
-
-Lower Fence:
-
-\\[ =3-1.5(4) \\]
-
-\\[ \boxed{-3} \\]
-
-Upper Fence:
-
-\\[ =7+1.5(4) \\]
-
-\\[ \boxed{13} \\]
-
-```
-       Lower Fence                   Upper Fence
-           -3                            13
-            |----------------------------|
-         Potential normal range
-
-Below -3 or above 13 = Potential outlier
+```text
+Minimum       Q1       Median       Q3       Maximum
+   |-----------[=========|===========]-----------|
+               <--------- IQR -------->
+                    Middle 50%
 ```
 
-# **06. 📦 Box Plot**
+## 6.2 Lower and Upper Fences
 
-Box plot is used to visualize:
+The PDF uses the 1.5 × IQR rule to identify potential outliers.
 
-- Minimum
-- Q1
-- Median
-- Q3
-- Maximum
-- Outliers
+### Lower Fence
 
-### **Graph – Box Plot (PDF page 7)**
+$$
+Lower\ Fence=Q1-1.5(IQR)
+$$
 
-```
-                 Box Plot
+### Upper Fence
 
-  Min       Q1      Median      Q3       Max       Outlier
-   |---------|========|=========|---------|           *
-             <---------->
-                  IQR
-```
+$$
+Upper\ Fence=Q3+1.5(IQR)
+$$
 
-### **How to Read**
+### Example
 
-| Component | Meaning               |
-| --------- | --------------------- |
-| Minimum   | Lowest plotted value  |
-| Q1        | 25th percentile       |
-| Median    | 50th percentile       |
-| Q3        | 75th percentile       |
-| Maximum   | Highest plotted value |
-| Outlier   | Unusual observation   |
+Given:
 
-### **Q-Q Plot**
+- Q1 = 3
+- Q3 = 7
+- IQR = 4
 
-The PDF also introduces a Q-Q plot.
+Lower fence:
 
-```
-Observed
-Quantiles
-   |
-   |                  *
-   |              *
-   |           *
-   |        *
-   |     *
-   |  *
-   |________________________
-       Theoretical Quantiles
+$$
+3-1.5(4)=-3
+$$
+
+Upper fence:
+
+$$
+7+1.5(4)=13
+$$
+
+```text
+Lower Fence                         Upper Fence
+    -3                                   13
+     |-----------------------------------|
+     |            Normal Range           |
 ```
 
-The PDF shows a Q-Q plot as a distribution comparison diagram, without a numerical worked example.
+Values below -3 or above 13 are flagged as potential outliers by this rule.
 
-# **07. 🔔 Distributions**
+**Important:** A potential outlier is not necessarily an error.
 
-Distribution topics listed in the PDF:
+## 6.3 Box Plot
 
-1. Gaussian / Normal Distribution
-2. Standard Normal Distribution
-3. Z-Score
-4. Log-Normal Distribution
-5. Bernoulli Distribution
+A box plot visually represents the five-number summary and helps identify possible outliers.
 
-## **7.1 Gaussian / Normal Distribution**
+Main parts:
 
-A Gaussian distribution is a bell-shaped curve.
+- Box extends from Q1 to Q3.
+- Line inside the box marks the median.
+- Box length represents IQR.
+- Whiskers show the non-outlier range according to the plotting convention.
+- Separate points beyond the whiskers may represent outliers.
 
-### **Graph from PDF concept**
+### Simple Box Plot Diagram
 
-```
-                  Frequency
-                      |
-                      |          /\
-                      |        /    \
-                      |      /        \
-                      |    /            \
-______________________|______________________ 
-                      |
-                    Mean
-```
+```text
+       Outlier
+          *
+          |
+    |-----[=======|=======]-----|
+    |      Q1   Median    Q3    |
+  Whisker                 Whisker
 
-### **Empirical Rule**
-
-The PDF gives the empirical rule:
-
-| Standard deviation | Approximate data |
-| ------------------ | ---------------- |
-| μ ± 1σ             | 68%              |
-| μ ± 2σ             | 95.4%            |
-| μ ± 3σ             | 99.7%            |
-
-### **Graph – 68-95-99.7 Rule**
-
-```
-                 Normal Curve
-
-                      /\
-                   .-'  '-.
-                .-'        '-.
-_____________.-'______|______'-._____________
-             -3σ -2σ -1σ μ +1σ +2σ +3σ
-
-               68% = ±1σ
-             95.4% = ±2σ
-            99.7% = ±3σ
+    <--------- IQR --------->
 ```
 
-## **7.2 Standard Normal Distribution**
+### Q-Q Plot
 
-A standard normal distribution has:
+The PDF also introduces the Q-Q plot as a way to compare distributions.
 
-\\[ \mu=0 \\]
-
-\\[ \sigma=1 \\]
-
-### **PDF Diagram**
-
-```
-Original Normal Distribution
-
-             /\
-           /    \
-_________/___|____\_________
-             μ = 3
-
-
-Standard Normal Distribution
-
-             /\
-           /    \
-_________/___|____\_________
-             μ = 0
-
-             σ = 1
+```text
+Distribution A
+      |
+      |        *
+      |      *
+      |    *
+      |  *
+      |*
+      +---------------- Distribution B
 ```
 
-# **08. 📐 Z-Score**
+### 🧠 Memory Trick
 
-Z-score measures how many standard deviations a value is away from the mean.
+**IQR = Q3 − Q1 = Middle 50% spread**
 
-Formula:
+**Outlier fences = 1.5 × IQR**
 
-\\[ Z=\frac{x-\mu}{\sigma} \\]
+---
 
-Where:
+# 7. Distributions
 
-- x = Observation
-- μ = Mean
-- σ = Standard deviation
+A distribution describes how data values are spread or shaped.
 
-### **Example from PDF**
+The PDF covers or names:
 
-\\[ x=1,\quad \mu=3,\quad \sigma=1 \\]
-
-\\[ Z=\frac{1-3}{1} \\]
-
-\\[ \boxed{Z=-2} \\]
-
-### **Z-Score Interpretation**
-
-```
- -3       -2       -1        0       +1       +2       +3
-  |--------|--------|--------|--------|--------|--------|
-           ↑                 ↑
-        Example             Mean
-         Z=-2
-```
-
-- Negative Z-score → Below mean.
-- Zero Z-score → Equal to mean.
-- Positive Z-score → Above mean.
-
-🧠 Remember: Z-score = Distance from mean / Standard deviation.
-
-# **09. ⚖️ Standardization vs Normalization**
-
-The PDF compares these two scaling methods.
-
-## **9.1 Standardization**
-
-Standardization transforms data using mean and standard deviation.
-
-\\[ Z=\frac{x-\mu}{\sigma} \\]
-
-The PDF illustrates different feature scales, such as:
-
-- Age
-- Weight
-- Salary
-
-These features have different units and scales.
-
-### **Visual Concept**
-
-```
-Before Scaling                 After Standardization
-
-Age       Weight    Salary       Common scale
- |          |         |             |
- |          |         |         -2 -1 0 1 2
-```
-
-## **9.2 Normalization**
-
-Normalization transforms values into a fixed range.
-
-The PDF uses Min-Max Scaling.
-
-\\[ X\_{norm}= \frac{X-X\_{min}}{X\_{max}-X\_{min}} \\]
-
-Where:
-
-- X = Original value
-- Xmin = Minimum value
-- Xmax = Maximum value
-
-### **Example from PDF**
-
-Original values:
-
-\\[ 1,\ 2,\ 5,\ 6,\ 8 \\]
-
-For X = 2:
-
-\\[ X\_{norm}=\frac{2-1}{8-1} \\]
-
-\\[ =\frac{1}{7} \\]
-
-\\[ \boxed{0.1429} \\]
-
-### **Min-Max Scaling Graph**
-
-```
-Original scale
-
-1       2       5       6       8
-|-------|-------|-------|-------|
-Min                         Max
-
-
-Normalized scale
-
-0      0.14    0.57    0.71     1
-|-------|-------|-------|-------|
-0                              1
-```
-
-### **Comparison**
-
-| Standardization         | Normalization   |
-| ----------------------- | --------------- |
-| Uses Mean               | Uses Minimum    |
-| Uses Standard Deviation | Uses Maximum    |
-| Mean approximately 0    | Range 0 to 1    |
-| Z-score formula         | Min-Max formula |
-
-The PDF also connects normalization with image pixel values and CNNs.
-
-# **10. 📉 Log-Normal Distribution**
-
-The PDF illustrates a log-normal distribution with a right-skewed curve.
-
-### **Log-Normal Graph**
-
-```
-Frequency
-   |
-   |    /\
-   |   /  \____
-   |  /        \________
-   |_/________________________
-              Values
-```
-
-The PDF shows the relationship between Gaussian and log-normal distributions.
-
-\\[ Y=\ln(X) \\]
-
-\\[ X=\exp(Y)=e^Y \\]
-
-### **Transformation Diagram**
-
-```
-Log-Normal Distribution
-        |
-        | Apply Natural Log
-        ↓
-    Y = ln(X)
-        |
-        ↓
-Gaussian / Normal Distribution
-```
-
-The handwritten notes illustrate that applying the natural logarithm to log-normal values produces a Gaussian-shaped distribution.
-
-# **11. 📊 Skewed Distribution**
-
-The PDF compares Gaussian and skewed curves.
-
-### **Gaussian Distribution**
-
-```
-             /\
-           /    \
-         /        \
-________/__________\________
-```
-
-### **Skewed Distribution**
-
-```
-          /\
-         /  \____
-        /        \__________
-_______/____________________
-```
-
-The second curve has a longer tail to the right.
-
-# **12. 🪙 Bernoulli Distribution**
-
-Listed only in source PDF
-
-Bernoulli Distribution appears in the distribution checklist on page 7 and again on page 11.
-
-However, the supplied PDF does not contain its explanation, formula, graph or worked example.
-
-This section is reserved for the next lesson.
-
-# **13. 🧠 Central Limit Theorem**
-
-Listed only in source PDF
-
-Central Limit Theorem appears in the introductory checklist on page 1.
-
-The PDF does not provide further explanation, formula or diagram.
-
-This section is reserved for the next lesson.
-
-# **⚡ Quick Revision Table**
-
-| Topic               | One-line revision                      |
-| ------------------- | -------------------------------------- |
-| Mean                | Average of all observations            |
-| Median              | Middle value                           |
-| Mode                | Highest frequency                      |
-| Variance            | Average squared deviation              |
-| Standard Deviation  | Square root of variance                |
-| Percentile          | Relative position of a value           |
-| Quartile            | Divides data into four parts           |
-| Five Number Summary | Min, Q1, Median, Q3, Max               |
-| IQR                 | Q3 − Q1                                |
-| Outlier             | Value outside the fences               |
-| Box Plot            | Visual summary of five numbers         |
-| Normal Distribution | Bell-shaped symmetric curve            |
-| Empirical Rule      | 68%, 95.4%, 99.7%                      |
-| Standard Normal     | Mean 0, SD 1                           |
-| Z-Score             | Standard deviation distance            |
-| Standardization     | Mean and standard deviation            |
-| Normalization       | Minimum and maximum                    |
-| Log-Normal          | Natural log relationship with Gaussian |
-| Skewed Distribution | Asymmetric distribution                |
-
-# **🧠 Memory Tricks**
-
-| Icon   | Remember                            |
-| ------ | ----------------------------------- |
-| 🎯     | Mean = Average                      |
-| 📍     | Median = Middle                     |
-| 🔝     | Mode = Most frequent                |
-| 📏     | Variance = Spread                   |
-| √      | Standard deviation = Square root    |
-| 📊     | Percentile = Position               |
-| 📦     | Five numbers = Min, Q1, Q2, Q3, Max |
-| 🚨     | IQR = Q3 − Q1                       |
-| 🔔     | Normal = Bell curve                 |
-| 📐     | Z-score = Distance from mean        |
-| ⚖️     | Standardization = Mean + SD         |
-| 0️⃣1️⃣ | Normalization = Min-Max             |
-| 🔄     | Log-normal = ln(X)                  |
-
-# **📚 PDF Page-wise Revision**
-
-| PDF Page | Main topics                                  |
-| -------- | -------------------------------------------- |
-| 1        | Introduction, Mean, Population and Sample    |
-| 2        | Median, Mode, EDA and Feature Engineering    |
-| 3        | Measures of Dispersion, Variance             |
-| 4        | Variance, Standard Deviation, Gaussian Curve |
-| 5        | Percentages and Percentiles                  |
-| 6        | Percentile Rank, Quartiles, IQR and Fences   |
-| 7        | Five Number Summary, Box Plot, Q-Q Plot      |
-| 8        | Distributions, Standard Normal, Z-Score      |
-| 9        | Standardization and Normalization            |
-| 10       | Log-Normal and Skewed Distribution           |
-| 11       | Log Transformation, Bernoulli checklist      |
-
-## **✅ Final Revision Checklist**
-
-- Mean
-- Median
-- Mode
-- Population Variance
-- Sample Variance
-- Standard Deviation
-- Percentile Rank
-- Percentile Index
-- Quartiles
-- Five Number Summary
-- IQR
-- Outlier Detection
-- Box Plot
-- Q-Q Plot
-- Gaussian Distribution
+- Gaussian / Normal Distribution
 - Standard Normal Distribution
 - Z-Score
 - Standardization
 - Normalization
-- Log-Normal Distribution
 - Skewed Distribution
+- Log-Normal Distribution
+- Bernoulli Distribution (listed only)
 
-**Study order:** Understand the concept → Learn the formula → Draw the graph → Solve the numerical example → Revise.
+## 7.1 Gaussian / Normal Distribution
 
-Source fidelity: This README is based on the supplied 11-page handwritten PDF. Graphs above are text redraws of the source sketches, not original image reproductions. Where the PDF only lists a topic, that limitation is explicitly stated.
+A Gaussian distribution is a bell-shaped, symmetric distribution.
+
+Key points:
+
+- The curve is centered around the mean.
+- Mean, median, and mode coincide at the center.
+- The PDF shows the empirical rule: 68%, 95%, and 99.7%.
+
+### Normal Distribution Diagram
+
+```text
+                    Mean
+                     |
+                     v
+                   .---.
+                .-'     '-.
+              .'           '.
+             /               \
+            /                 \
+___________/___________________\___________
+```
+
+### Empirical Rule
+
+| Distance from Mean | Approximate Observations |
+|---|---:|
+| Within 1 Standard Deviation | 68% |
+| Within 2 Standard Deviations | 95% |
+| Within 3 Standard Deviations | 99.7% |
+
+### 68–95–99.7 Rule
+
+```text
+                 Mean
+                  |
+          68% within 1 SD
+       95% within 2 SD
+     99.7% within 3 SD
+
+          -3σ  -2σ  -1σ   μ   +1σ  +2σ  +3σ
+           |----|----|----|----|----|----|
+```
+
+### 🧠 Memory Trick
+
+**Normal Distribution = Bell-shaped + Symmetric**
+
+**68 – 95 – 99.7**
+
+## 7.2 Standard Normal Distribution
+
+A standard normal distribution is a normal distribution with:
+
+$$
+\mu=0
+$$
+
+$$
+\sigma=1
+$$
+
+Where:
+
+- Mean = 0
+- Standard deviation = 1
+
+### Diagram
+
+```text
+                 Mean = 0
+                    |
+                    v
+                  .---.
+               .-'     '-.
+             .'           '.
+____________/_______________\____________
+       -3    -2   -1   0   +1   +2   +3
+
+              SD = 1
+```
+
+## 7.3 Z-Score
+
+A Z-score tells how many standard deviations a value is above or below the mean.
+
+### Formula
+
+$$
+Z=\frac{x-\mu}{\sigma}
+$$
+
+Where:
+
+- $x$ = Observed value
+- $\mu$ = Mean
+- $\sigma$ = Standard deviation
+
+### Example from the PDF
+
+Given:
+
+- x = 1
+- Mean = 3
+- Standard deviation = 1
+
+$$
+Z=\frac{1-3}{1}
+$$
+
+$$
+Z=-2
+$$
+
+Interpretation:
+
+The value is **2 standard deviations below the mean**.
+
+### Z-Score Position Diagram
+
+```text
+       -2σ       -1σ        μ        +1σ       +2σ
+--------|---------|---------|---------|---------|--------
+       Z=-2      Z=-1      Z=0      Z=+1      Z=+2
+```
+
+### Z-Score Interpretation
+
+| Z-Score | Meaning |
+|---|---|
+| Negative | Below the mean |
+| Zero | Equal to the mean |
+| Positive | Above the mean |
+| -2 | Two standard deviations below the mean |
+| +2 | Two standard deviations above the mean |
+
+### 🧠 Memory Trick
+
+**Z-Score = Distance from Mean ÷ Standard Deviation**
+
+---
+
+# 8. Standardization vs Normalization
+
+The PDF compares standardization and normalization as scaling methods used in machine-learning workflows.
+
+## 8.1 Standardization
+
+Standardization transforms values using the mean and standard deviation.
+
+### Formula
+
+$$
+z=\frac{x-\mu}{\sigma}
+$$
+
+After standardization, the transformed data has:
+
+- Mean approximately 0
+- Standard deviation approximately 1
+
+The PDF illustrates comparing measurements such as age, weight, and salary that use different units or scales.
+
+### Diagram
+
+```text
+Original Values
+      |
+      v
+Subtract Mean
+      |
+      v
+Divide by Standard Deviation
+      |
+      v
+Standardized Values
+      |
+      v
+Mean ≈ 0
+SD ≈ 1
+```
+
+## 8.2 Normalization (Min-Max Scaling)
+
+Normalization rescales values to a fixed range, shown in the PDF as 0 to 1.
+
+### Formula
+
+$$
+X_{norm}=
+\frac{X-X_{min}}{X_{max}-X_{min}}
+$$
+
+Where:
+
+- $X$ = Original value
+- $X_{min}$ = Minimum value
+- $X_{max}$ = Maximum value
+
+### Example from the PDF
+
+Given:
+
+- Minimum = 1
+- Maximum = 8
+- Original value = 2
+
+$$
+X_{norm}=\frac{2-1}{8-1}
+$$
+
+$$
+X_{norm}=\frac{1}{7}
+$$
+
+$$
+X_{norm}\approx0.1429
+$$
+
+### Diagram
+
+```text
+Original Range                 Normalized Range
+
+     1 ---------------- 8          0 ----------- 1
+     |                  |          |             |
+   Minimum           Maximum     Minimum       Maximum
+
+              Value 2
+                 |
+                 v
+              0.1429
+```
+
+The PDF also connects normalization with image pixel values and CNNs.
+
+## 8.3 Comparison
+
+| Standardization | Normalization |
+|---|---|
+| Uses mean and standard deviation | Uses minimum and maximum |
+| Formula: (x - mean) / SD | Formula: (x - min) / (max - min) |
+| Centers values around 0 | Maps values to a chosen range |
+| Output is not restricted to 0–1 | Output is between 0 and 1 for values within the fitted min-max range |
+
+### Simple Comparison Diagram
+
+```text
+             SCALING METHODS
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+   STANDARDIZATION       NORMALIZATION
+          |                   |
+    Mean and SD           Min and Max
+          |                   |
+          v                   v
+      Mean ≈ 0             Range 0–1
+```
+
+### 🧠 Memory Trick
+
+- Standardization → Mean + Standard Deviation
+- Normalization → Minimum + Maximum
+
+---
+
+# 9. Skewed Distribution
+
+The PDF shows a skewed curve alongside a normal curve.
+
+- Normal distribution is symmetric and bell-shaped.
+- Skewed distribution is asymmetric, with a longer tail on one side.
+
+### Normal vs Skewed Diagram
+
+```text
+NORMAL DISTRIBUTION
+
+             /\
+           /    \
+         /        \
+________/__________\________
+
+
+SKEWED DISTRIBUTION
+
+       /\
+      /  \
+     /    \________________
+____/______________________
+```
+
+The PDF does not provide a detailed treatment of positive skew, negative skew, or their formulas, so they are not expanded here.
+
+---
+
+# 10. Log-Normal Distribution
+
+The PDF illustrates log-normal distribution as a right-skewed distribution.
+
+It connects the log-normal distribution to the Gaussian distribution through a logarithmic transformation.
+
+### Formula
+
+$$
+Y=\ln(X)
+$$
+
+If Y follows a Gaussian (normal) distribution, then X follows a log-normal distribution.
+
+### Inverse Relationship
+
+$$
+X=\exp(Y)=e^Y
+$$
+
+### Simple Diagram
+
+```text
+Original Variable X
+        |
+        v
+ Natural Logarithm
+       ln(X)
+        |
+        v
+ Transformed Variable Y
+        |
+        v
+ Normal Distribution
+```
+
+### Log-Normal Shape
+
+```text
+       /\
+      /  \
+     /    \
+____/      \________________
+```
+
+**Remember:**
+
+- Log-normal data is often right-skewed.
+- Taking ln(X) connects it to a normal distribution when the log-normal assumption holds.
+
+---
+
+# 11. Bernoulli Distribution
+
+**Bernoulli Distribution** appears in the distribution checklist in the PDF.
+
+The supplied pages do not include its definition, formula, graph, or worked example.
+
+Therefore, it is marked as a topic to study separately and is not expanded here.
+
+---
+
+# 12. Central Limit Theorem (CLT)
+
+**Central Limit Theorem** appears in the opening topic checklist on page 1.
+
+The remaining pages do not provide its explanation, formula, diagram, or example.
+
+Therefore, it is marked as a topic to study separately and is not expanded here.
+
+---
+
+# ⚡ 13. Quick Revision Sheet
+
+| Concept | One-Line Meaning / Formula |
+|---|---|
+| Mean | Average = Sum of values ÷ Number of values |
+| Median | Middle value after sorting |
+| Mode | Most frequent value |
+| Population Variance | $\sum(x_i-\mu)^2/N$ |
+| Sample Variance | $\sum(x_i-\bar{x})^2/(n-1)$ |
+| Standard Deviation | Square root of variance |
+| Percentile | Position of a value relative to the dataset |
+| Percentile Rank | Values below x ÷ n × 100 |
+| Quartiles | Q1 = 25%, Q2 = 50%, Q3 = 75% |
+| Five-Number Summary | Min, Q1, Median, Q3, Max |
+| IQR | Q3 − Q1 |
+| Lower Fence | Q1 − 1.5 × IQR |
+| Upper Fence | Q3 + 1.5 × IQR |
+| Normal Distribution | Symmetric bell-shaped distribution |
+| Empirical Rule | 68% – 95% – 99.7% |
+| Standard Normal | Mean = 0, SD = 1 |
+| Z-Score | (x − Mean) ÷ SD |
+| Standardization | Uses mean and standard deviation |
+| Normalization | Uses minimum and maximum |
+| Log-Normal | If ln(X) is normal, X is log-normal |
+
+---
+
+# 🧠 14. Memory Tricks
+
+| Topic | Easy Trick |
+|---|---|
+| Mean | Average |
+| Median | Middle |
+| Mode | Most frequent |
+| Dispersion | How spread out is the data? |
+| Variance | Squared spread |
+| Standard Deviation | Square root of variance |
+| Quartiles | 25 – 50 – 75 |
+| Five-Number Summary | Min – Q1 – Median – Q3 – Max |
+| IQR | Q3 − Q1 |
+| Outlier Fences | 1.5 × IQR |
+| Normal Curve | 68 – 95 – 99.7 |
+| Standard Normal | Mean 0, SD 1 |
+| Z-Score | Standard deviations from the mean |
+| Standardization | Mean + SD |
+| Normalization | Min + Max |
+| Log-Normal | Natural logarithm ln(X) |
+
+---
+
+# 📝 15. Suggested Revision Order
+
+1. Understand Mean, Median, and Mode.
+2. Practice population and sample variance.
+3. Calculate standard deviation from variance.
+4. Practice percentile rank and percentile index.
+5. Understand quartiles.
+6. Learn the five-number summary.
+7. Calculate IQR and outlier fences.
+8. Understand box plots.
+9. Learn the normal distribution and empirical rule.
+10. Practice Z-score calculations.
+11. Compare standardization and normalization.
+12. Understand skewed and log-normal distributions.
+13. Study Bernoulli Distribution separately.
+14. Study Central Limit Theorem separately.
+
+---
+
+# 🎮 16. Icon-Based Quick Revision
+
+| Icon | Concept | Quick Action |
+|---|---|---|
+| 🎯 | Mean, Median, Mode | Find the center |
+| 📏 | Variance, SD | Measure the spread |
+| 📊 | Percentiles, Quartiles | Find the position |
+| 📦 | Five-Number Summary | Summarize the dataset |
+| 🚨 | IQR, Outliers | Identify unusual values |
+| 🔔 | Distributions | Understand data shape |
+| 📐 | Z-Score | Measure distance from mean |
+| ⚖️ | Scaling | Put features on comparable scales |
+| 🔄 | Log-Normal | Understand log transformation |
+| 🧠 | CLT, Bernoulli | Study separately |
+
+### One-Minute Concept Path
+
+```text
+🎯 CENTER
+   |
+   v
+📏 SPREAD
+   |
+   v
+📊 POSITION
+   |
+   v
+📦 FIVE NUMBERS
+   |
+   v
+🚨 OUTLIERS
+   |
+   v
+🔔 DISTRIBUTION SHAPE
+   |
+   v
+📐 Z-SCORE
+   |
+   v
+⚖️ SCALING
+```
+
+---
+
+# ✅ 17. Source Coverage Checklist
+
+- [x] Mean
+- [x] Median
+- [x] Mode
+- [x] Population and sample mean
+- [x] Population and sample variance
+- [x] Standard deviation
+- [x] Percentiles
+- [x] Percentile rank
+- [x] Quartiles
+- [x] Five-number summary
+- [x] IQR
+- [x] Outlier fences
+- [x] Box plot
+- [x] Q-Q plot introduction
+- [x] Gaussian / Normal distribution
+- [x] 68–95–99.7 empirical rule
+- [x] Standard normal distribution
+- [x] Z-score
+- [x] Standardization
+- [x] Normalization
+- [x] Skewed distribution
+- [x] Log-normal distribution
+- [ ] Bernoulli Distribution — listed only in PDF
+- [ ] Central Limit Theorem — listed only in PDF
+
+---
+
+## 🎯 Final Study Reminder
+
+**Understand the concept → Learn the formula → Follow the diagram → Solve a small numerical example → Revise using memory tricks.**
